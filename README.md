@@ -29,6 +29,16 @@ A rebuild of the expansion and inventory models I built as a Financial Analyst a
 
 ![Sell-through by product](charts/2_sell_through.png)
 
+## Dashboard
+
+Dashboard preview, drawn from the same data and measures as the Power BI report in [`powerbi/`](powerbi/).
+
+![Revenue growth](powerbi/screenshots/1_revenue_growth.png)
+
+![Sell through](powerbi/screenshots/2_sell_through.png)
+
+![Expansion payback](powerbi/screenshots/3_expansion_payback.png)
+
 ## What the Model Changes
 
 | Question | Without the model | With the model |
