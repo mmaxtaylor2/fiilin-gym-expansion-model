@@ -29,6 +29,12 @@ A rebuild of the expansion and inventory models I built as a Financial Analyst a
 
 ![Sell-through by product](charts/2_sell_through.png)
 
+![Gym ordering consistency](charts/4_gym_order_consistency.png)
+
+![Stock vs. sales by product](charts/5_stock_vs_sales.png)
+
+![Payback sensitivity](charts/6_payback_sensitivity.png)
+
 ## Dashboard
 
 Dashboard preview, drawn from the same data and measures as the Power BI report in [`powerbi/`](powerbi/).
@@ -53,7 +59,7 @@ Dashboard preview, drawn from the same data and measures as the Power BI report 
 |---|---|
 | `src/01_prepare_data.py` | Turns the internal metrics workbook into clean CSVs and replaces gym names (the workbook is not included) |
 | `src/02_payback_model.py` | Per-gym payback, three rollout plans, and a sensitivity table |
-| `src/03_charts.py` | The charts above |
+| `src/03_charts.py`, `src/04_performance_charts.py` | The charts above |
 | `data/` | Revenue by gym, inventory by product, scenario outputs, assumptions |
 | `powerbi/` | Power BI project (3 pages, 10 measures, Fiilin colors). Open the `.pbip` in Power BI Desktop and refresh |
 
@@ -69,5 +75,22 @@ python src/03_charts.py
 - **Illustrative:** setup cost per gym (€1,200), contribution margin (40%), restocking cost (€25 per gym per month), and opening 2 gyms a month. The original Fiilin model used the company's real costs, which is why its payback months differ from this rebuild.
 - **The ranking holds when the assumptions move.** Across every margin and setup cost tested (30–50% margin, €900–1,500 per gym), opening the best gyms first always pays back 2–3 months sooner than an even rollout. See `data/payback_sensitivity.csv`.
 - New gyms are assumed to perform like existing partners. Five months is a short history, and the mojito pre-workout was only stocked from March 2024, so its 14% sell-through covers three months.
+
+## Pipeline
+
+```mermaid
+flowchart LR
+    A["Fiilin metrics workbook<br/>invoices + inventory"] --> B["01_prepare_data.py<br/>clean, rename gyms"]
+    B --> C["Revenue by gym<br/>110 rows"]
+    B --> D["Inventory by product<br/>8 products"]
+    C --> E["02_payback_model.py<br/>unit economics per gym"]
+    E --> F["3 rollout plans<br/>+ 15-case sensitivity"]
+    C --> G["Charts"]
+    D --> G
+    F --> G
+    C --> H["Power BI<br/>3 pages, 10 measures"]
+    D --> H
+    F --> H
+```
 
 **Skills:** Python · unit economics · scenario and sensitivity analysis · inventory analytics · Power BI · DAX
