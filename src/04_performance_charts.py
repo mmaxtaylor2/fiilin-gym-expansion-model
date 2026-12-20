@@ -43,7 +43,7 @@ fig.tight_layout(rect=(0, 0, 1, 0.92)); fig.savefig(OUT / "4_gym_order_consisten
 inv = pd.read_csv(DATA / "product_inventory.csv").set_index("product")
 sales = pd.read_csv(DATA / "product_monthly_sales.csv", parse_dates=["month"])
 order = inv.sort_values("sell_through", ascending=False).index
-fig, axes = plt.subplots(2, 4, figsize=(18, 8.5), sharey=True)
+fig, axes = plt.subplots(2, 4, figsize=(18, 9), sharey=True)
 for ax, prod in zip(axes.flat, order):
     s = sales[sales["product"] == prod].sort_values("month")
     cum = s.units_sold.cumsum()
@@ -51,16 +51,16 @@ for ax, prod in zip(axes.flat, order):
     ax.fill_between(s.month, cum, color=ORANGE, alpha=0.25)
     ax.plot(s.month, cum, color=ORANGE, lw=3)
     ax.axhline(ordered, color=NAVY, ls="--", lw=2)
-    ax.set_title(f"{prod}\n{inv.loc[prod, 'sell_through']:.0%} sold", fontsize=14.5, loc="left")
-    ax.tick_params(axis="x", labelsize=11, rotation=45)
+    ax.set_title(f"{prod}\n{inv.loc[prod, 'sell_through']:.0%} sold", fontsize=16, loc="left")
+    ax.tick_params(axis="x", labelsize=14, rotation=0)
     ax.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%b %y"))
-    ax.xaxis.set_major_locator(matplotlib.dates.MonthLocator(bymonth=[9, 12, 3]))
+    ax.xaxis.set_major_locator(matplotlib.dates.MonthLocator(bymonth=[10, 2]))
 axes[0, 0].set_ylabel("Units"); axes[1, 0].set_ylabel("Units")
 fig.suptitle("Three slow products were each ordered in 300-unit batches and are far from selling through",
              fontsize=20, fontweight="bold", color=NAVY, x=0.01, ha="left")
-fig.text(0.01, 0.885, "Cumulative units sold (orange) vs. units ordered (dashed line), first order to May 2024",
-         fontsize=13, color=GREY)
-fig.tight_layout(rect=(0, 0, 1, 0.87)); fig.savefig(OUT / "5_stock_vs_sales.png", dpi=150); plt.close(fig)
+fig.text(0.01, 0.905, "Cumulative units sold (orange) vs. units ordered (dashed line), first order to May 2024",
+         fontsize=15, color=GREY)
+fig.tight_layout(rect=(0, 0, 1, 0.9)); fig.savefig(OUT / "5_stock_vs_sales.png", dpi=150); plt.close(fig)
 
 # 3. Payback sensitivity
 sens = pd.read_csv(DATA / "payback_sensitivity.csv")
