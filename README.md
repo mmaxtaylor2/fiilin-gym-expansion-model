@@ -2,6 +2,8 @@
 
 A rebuild of the expansion and inventory models I built as a Financial Analyst at **Fiilin**, a Paris-based sports drink startup that sells through vending fridges in partner gyms. Revenue and unit figures are actual company data from January to May 2024. Partner gym names are replaced with Gym 01 to Gym 22.
 
+**Tools:** Python (pandas, matplotlib) · Excel · Power BI (DAX)
+
 ![Revenue growth and gym concentration](charts/1_revenue_growth.png)
 
 ## The Story (STAR)
@@ -43,7 +45,7 @@ A rebuild of the expansion and inventory models I built as a Financial Analyst a
 | `src/02_payback_model.py` | Per-gym payback, three rollout plans, and a sensitivity table |
 | `src/03_charts.py` | The charts above |
 | `data/` | Revenue by gym, inventory by product, scenario outputs, assumptions |
-| `powerbi/` | Power BI project (3 pages, 10 measures, Fiilin colors). Screenshots will be added once it's opened in Power BI Desktop |
+| `powerbi/` | Power BI project (3 pages, 10 measures, Fiilin colors). Open the `.pbip` in Power BI Desktop and refresh |
 
 ```bash
 pip install matplotlib openpyxl
