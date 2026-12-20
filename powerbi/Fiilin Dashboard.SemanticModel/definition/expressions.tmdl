@@ -1,0 +1,5 @@
+expression DataFolder = "\\Mac\Home\Downloads\fiilin-gym-expansion-model\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: bd277091-3047-44be-b05c-241fc5ede229
+
+	annotation PBI_ResultType = Text
+

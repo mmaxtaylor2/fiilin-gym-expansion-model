@@ -1,0 +1,51 @@
+table products
+	lineageTag: 0f05ba5e-3e1a-4922-a23c-751e7aae5905
+
+	column product
+		dataType: string
+		lineageTag: 752250e0-d8df-45c2-b446-63dc813ca1ef
+		summarizeBy: none
+		sourceColumn: product
+
+	column stocked_on
+		dataType: dateTime
+		lineageTag: cca21f5a-1945-4866-bb8d-980a67ba002d
+		summarizeBy: none
+		sourceColumn: stocked_on
+
+	column units_ordered
+		dataType: int64
+		lineageTag: 5c9e731f-e9f0-480e-85f7-979dc5064f2f
+		summarizeBy: none
+		sourceColumn: units_ordered
+
+	column units_sold
+		dataType: int64
+		lineageTag: 8e4c9038-cadd-4e30-aaa6-57fea794ec6e
+		summarizeBy: none
+		sourceColumn: units_sold
+
+	column units_left
+		dataType: int64
+		lineageTag: 97a6800c-6edd-434b-bec1-d2b19749370c
+		summarizeBy: none
+		sourceColumn: units_left
+
+	column sell_through
+		dataType: double
+		formatString: 0%
+		lineageTag: c06828d3-5260-4e6f-95b0-e3816f63ae8c
+		summarizeBy: none
+		sourceColumn: sell_through
+
+	partition products = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "product_inventory.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.TransformColumns(Promoted, {{"units_ordered", each if _ = "" then null else _}, {"units_sold", each if _ = "" then null else _}, {"units_left", each if _ = "" then null else _}, {"sell_through", each if _ = "" then null else _}}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"product", type text}, {"stocked_on", type date}, {"units_ordered", Int64.Type}, {"units_sold", Int64.Type}, {"units_left", Int64.Type}, {"sell_through", type number}}, "en-US")
+				in
+				    Typed
+

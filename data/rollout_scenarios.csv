@@ -1,0 +1,109 @@
+scenario,month,gyms_live,spend_eur,contribution_eur,cumulative_cash_eur
+Even rollout,1,2,2400,0,-2400.0
+Even rollout,2,4,2400,178.99,-4621.01
+Even rollout,3,6,2400,357.97,-6663.04
+Even rollout,4,8,2400,536.96,-8526.08
+Even rollout,5,10,2400,715.94,-10210.14
+Even rollout,6,12,2400,894.93,-11715.21
+Even rollout,7,14,2400,1073.92,-13041.29
+Even rollout,8,16,2400,1252.9,-14188.39
+Even rollout,9,18,2400,1431.89,-15156.5
+Even rollout,10,20,2400,1610.88,-15945.62
+Even rollout,11,20,0,1789.86,-14155.76
+Even rollout,12,20,0,1789.86,-12365.9
+Even rollout,13,20,0,1789.86,-10576.04
+Even rollout,14,20,0,1789.86,-8786.18
+Even rollout,15,20,0,1789.86,-6996.31
+Even rollout,16,20,0,1789.86,-5206.45
+Even rollout,17,20,0,1789.86,-3416.59
+Even rollout,18,20,0,1789.86,-1626.73
+Even rollout,19,20,0,1789.86,163.13
+Even rollout,20,20,0,1789.86,1952.99
+Even rollout,21,20,0,1789.86,3742.85
+Even rollout,22,20,0,1789.86,5532.72
+Even rollout,23,20,0,1789.86,7322.58
+Even rollout,24,20,0,1789.86,9112.44
+Even rollout,25,20,0,1789.86,10902.3
+Even rollout,26,20,0,1789.86,12692.16
+Even rollout,27,20,0,1789.86,14482.02
+Even rollout,28,20,0,1789.86,16271.89
+Even rollout,29,20,0,1789.86,18061.75
+Even rollout,30,20,0,1789.86,19851.61
+Even rollout,31,20,0,1789.86,21641.47
+Even rollout,32,20,0,1789.86,23431.33
+Even rollout,33,20,0,1789.86,25221.19
+Even rollout,34,20,0,1789.86,27011.06
+Even rollout,35,20,0,1789.86,28800.92
+Even rollout,36,20,0,1789.86,30590.78
+Best gyms first,1,2,2400,0,-2400.0
+Best gyms first,2,4,2400,547.31,-4252.69
+Best gyms first,3,6,2400,973.99,-5678.7
+Best gyms first,4,8,2400,1239.67,-6839.03
+Best gyms first,5,10,2400,1447.1,-7791.93
+Best gyms first,6,12,2400,1579.11,-8612.82
+Best gyms first,7,14,2400,1673.03,-9339.79
+Best gyms first,8,16,2400,1740.32,-9999.47
+Best gyms first,9,18,2400,1794.0,-10605.47
+Best gyms first,10,20,2400,1810.68,-11194.79
+Best gyms first,11,20,0,1789.86,-9404.93
+Best gyms first,12,20,0,1789.86,-7615.07
+Best gyms first,13,20,0,1789.86,-5825.21
+Best gyms first,14,20,0,1789.86,-4035.34
+Best gyms first,15,20,0,1789.86,-2245.48
+Best gyms first,16,20,0,1789.86,-455.62
+Best gyms first,17,20,0,1789.86,1334.24
+Best gyms first,18,20,0,1789.86,3124.1
+Best gyms first,19,20,0,1789.86,4913.96
+Best gyms first,20,20,0,1789.86,6703.83
+Best gyms first,21,20,0,1789.86,8493.69
+Best gyms first,22,20,0,1789.86,10283.55
+Best gyms first,23,20,0,1789.86,12073.41
+Best gyms first,24,20,0,1789.86,13863.27
+Best gyms first,25,20,0,1789.86,15653.13
+Best gyms first,26,20,0,1789.86,17443.0
+Best gyms first,27,20,0,1789.86,19232.86
+Best gyms first,28,20,0,1789.86,21022.72
+Best gyms first,29,20,0,1789.86,22812.58
+Best gyms first,30,20,0,1789.86,24602.44
+Best gyms first,31,20,0,1789.86,26392.3
+Best gyms first,32,20,0,1789.86,28182.16
+Best gyms first,33,20,0,1789.86,29972.03
+Best gyms first,34,20,0,1789.86,31761.89
+Best gyms first,35,20,0,1789.86,33551.75
+Best gyms first,36,20,0,1789.86,35341.61
+Top performers only,1,2,2400,0,-2400.0
+Top performers only,2,4,2400,547.31,-4252.69
+Top performers only,3,6,2400,973.99,-5678.7
+Top performers only,4,7,1200,1239.67,-5639.03
+Top performers only,5,7,0,1353.18,-4285.84
+Top performers only,6,7,0,1353.18,-2932.66
+Top performers only,7,7,0,1353.18,-1579.48
+Top performers only,8,7,0,1353.18,-226.29
+Top performers only,9,7,0,1353.18,1126.89
+Top performers only,10,7,0,1353.18,2480.08
+Top performers only,11,7,0,1353.18,3833.26
+Top performers only,12,7,0,1353.18,5186.44
+Top performers only,13,7,0,1353.18,6539.63
+Top performers only,14,7,0,1353.18,7892.81
+Top performers only,15,7,0,1353.18,9246.0
+Top performers only,16,7,0,1353.18,10599.18
+Top performers only,17,7,0,1353.18,11952.36
+Top performers only,18,7,0,1353.18,13305.55
+Top performers only,19,7,0,1353.18,14658.73
+Top performers only,20,7,0,1353.18,16011.92
+Top performers only,21,7,0,1353.18,17365.1
+Top performers only,22,7,0,1353.18,18718.28
+Top performers only,23,7,0,1353.18,20071.47
+Top performers only,24,7,0,1353.18,21424.65
+Top performers only,25,7,0,1353.18,22777.84
+Top performers only,26,7,0,1353.18,24131.02
+Top performers only,27,7,0,1353.18,25484.2
+Top performers only,28,7,0,1353.18,26837.39
+Top performers only,29,7,0,1353.18,28190.57
+Top performers only,30,7,0,1353.18,29543.76
+Top performers only,31,7,0,1353.18,30896.94
+Top performers only,32,7,0,1353.18,32250.12
+Top performers only,33,7,0,1353.18,33603.31
+Top performers only,34,7,0,1353.18,34956.49
+Top performers only,35,7,0,1353.18,36309.68
+Top performers only,36,7,0,1353.18,37662.86

@@ -1,0 +1,5 @@
+powerbi/data/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+__pycache__/
+*.xlsx

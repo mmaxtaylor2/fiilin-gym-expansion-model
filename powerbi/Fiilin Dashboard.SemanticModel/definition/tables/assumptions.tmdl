@@ -1,0 +1,32 @@
+table assumptions
+	lineageTag: 402d5ddf-eee3-41ea-b475-26c03ce8964b
+
+	column assumption
+		dataType: string
+		lineageTag: b8687312-86a5-4388-8ae2-febdd57305de
+		summarizeBy: none
+		sourceColumn: assumption
+
+	column value
+		dataType: string
+		lineageTag: 2862f074-7bf0-49a3-81cc-ac26315243be
+		summarizeBy: none
+		sourceColumn: value
+
+	column source
+		dataType: string
+		lineageTag: bcb638ad-f24c-486e-9d35-ddd6a0c315ae
+		summarizeBy: none
+		sourceColumn: source
+
+	partition assumptions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "assumptions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Promoted,
+				    Typed = Table.TransformColumnTypes(Blanks, {{"assumption", type text}, {"value", type text}, {"source", type text}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,53 @@
+table rollout
+	lineageTag: 02047318-1b0d-4215-aabd-a5ae53fb510b
+
+	column scenario
+		dataType: string
+		lineageTag: 991f2e66-4e87-4ef6-b660-d18d8d808b9f
+		summarizeBy: none
+		sourceColumn: scenario
+
+	column month
+		dataType: int64
+		lineageTag: c5af7329-753a-43e7-9874-6216f324fef3
+		summarizeBy: none
+		sourceColumn: month
+
+	column gyms_live
+		dataType: int64
+		lineageTag: 6fffe745-e422-4709-a351-ec3a79bbaff4
+		summarizeBy: none
+		sourceColumn: gyms_live
+
+	column spend_eur
+		dataType: double
+		formatString: €#,0
+		lineageTag: 54c8b0e7-0b31-4637-ae38-2014bbeeaf17
+		summarizeBy: none
+		sourceColumn: spend_eur
+
+	column contribution_eur
+		dataType: double
+		formatString: €#,0
+		lineageTag: d975d1cc-c8ed-421b-a301-62836ca67f1d
+		summarizeBy: none
+		sourceColumn: contribution_eur
+
+	column cumulative_cash_eur
+		dataType: double
+		formatString: €#,0
+		lineageTag: e2f2ee6f-937f-4342-9ec6-f9a4f99b8030
+		summarizeBy: none
+		sourceColumn: cumulative_cash_eur
+
+	partition rollout = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "rollout_scenarios.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.TransformColumns(Promoted, {{"month", each if _ = "" then null else _}, {"gyms_live", each if _ = "" then null else _}, {"spend_eur", each if _ = "" then null else _}, {"contribution_eur", each if _ = "" then null else _}, {"cumulative_cash_eur", each if _ = "" then null else _}}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"scenario", type text}, {"month", Int64.Type}, {"gyms_live", Int64.Type}, {"spend_eur", type number}, {"contribution_eur", type number}, {"cumulative_cash_eur", type number}}, "en-US")
+				in
+				    Typed
+

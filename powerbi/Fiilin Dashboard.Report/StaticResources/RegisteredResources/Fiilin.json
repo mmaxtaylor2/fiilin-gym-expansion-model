@@ -1,0 +1,28 @@
+{
+  "name": "Fiilin",
+  "dataColors": [
+    "#F08300",
+    "#001B25",
+    "#DCB34C",
+    "#7A8C99",
+    "#EB8C34",
+    "#F3E4BF"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#001B25",
+  "tableAccent": "#F08300",
+  "textClasses": {
+    "title": {
+      "fontSize": 16,
+      "color": "#001B25"
+    },
+    "label": {
+      "fontSize": 13,
+      "color": "#001B25"
+    },
+    "callout": {
+      "fontSize": 28,
+      "color": "#001B25"
+    }
+  }
+}

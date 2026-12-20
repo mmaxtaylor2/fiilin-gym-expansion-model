@@ -1,0 +1,9 @@
+product,stocked_on,units_ordered,units_sold,units_left,sell_through
+"Whey protein, strawberry",2023-09-19,148,118,30,0.7973
+"Whey protein, vanilla",2023-09-18,220,175,45,0.7955
+"Whey protein, chocolate",2023-09-18,294,125,169,0.4252
+"Isolate protein, chocolate",2023-09-18,212,195,17,0.9198
+"Carnitine, peach tea",2023-09-15,300,58,242,0.1933
+"BCAA, red berries",2023-08-11,199,116,83,0.5829
+"Pre-workout, mojito",2024-03-14,300,42,258,0.14
+"Vitamin drink, tropical",2023-09-15,300,92,208,0.3067

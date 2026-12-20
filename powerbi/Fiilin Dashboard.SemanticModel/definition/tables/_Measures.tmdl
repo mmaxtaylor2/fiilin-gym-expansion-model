@@ -1,0 +1,59 @@
+table _Measures
+	lineageTag: 9a5d1208-c14b-441b-ba57-86257ca82117
+
+	measure 'Total Revenue' = SUM ( gym_revenue[revenue_eur] )
+		formatString: €#,0
+		lineageTag: 6106235b-ca7d-424d-a6b6-318673a839ed
+
+	measure 'Partner Gyms' = DISTINCTCOUNT ( gym_revenue[gym] )
+		formatString: 0
+		lineageTag: 69670144-6e86-4858-a721-940ed14e8c79
+
+	measure 'Top 5 Gym Share' = DIVIDE ( SUMX ( TOPN ( 5, ALL ( gym_revenue[gym] ), [Total Revenue] ), [Total Revenue] ), CALCULATE ( [Total Revenue], ALL ( gym_revenue[gym] ) ) )
+		formatString: 0%
+		lineageTag: a8ce6d1a-9f45-4e9b-a3b3-9851a7ca87e6
+
+	measure 'May vs January' = ```
+			VAR Jan = CALCULATE ( [Total Revenue], gym_revenue[month] = DATE ( 2024, 1, 1 ) )
+			VAR May = CALCULATE ( [Total Revenue], gym_revenue[month] = DATE ( 2024, 5, 1 ) )
+			RETURN DIVIDE ( May, Jan )
+			```
+		formatString: 0.00"x"
+		lineageTag: 62c8de46-65d0-4d24-8d4b-f3662c5fb2e8
+
+	measure 'Units Ordered' = SUM ( products[units_ordered] )
+		formatString: #,0
+		lineageTag: 898bcb76-b8ca-465f-9b97-ac3a65ffafd3
+
+	measure 'Units Sold' = SUM ( products[units_sold] )
+		formatString: #,0
+		lineageTag: c23e6ab5-3d60-4617-8ade-0a004552476f
+
+	measure 'Units Left' = SUM ( products[units_left] )
+		formatString: #,0
+		lineageTag: 3491cb66-7b90-4357-ade5-30f1a84521f1
+
+	measure 'Sell-Through' = DIVIDE ( [Units Sold], [Units Ordered] )
+		formatString: 0%
+		lineageTag: 2ddcf50b-c0df-4440-994e-b7af8987ef33
+
+	measure 'Cumulative Cash' = SUM ( rollout[cumulative_cash_eur] )
+		formatString: €#,0
+		lineageTag: 7a04c348-722b-4310-854a-0073dd42d71f
+
+	measure 'Gyms Paying Back Within 12 Months' = COUNTROWS ( FILTER ( gym_economics, NOT ISBLANK ( gym_economics[payback_months] ) && gym_economics[payback_months] <= 12 ) )
+		formatString: 0
+		lineageTag: ce913f4e-ebc4-4d5a-aa58-3ba804d341d9
+
+	column Value
+		dataType: string
+		isHidden
+		lineageTag: d1f2d16f-e2a0-4f0e-8b21-36cd0c18743e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = { "" }
+

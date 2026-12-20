@@ -1,0 +1,4 @@
+scenario,gyms_opened,upfront_spend_eur,payback_month,peak_cash_needed_eur
+Even rollout,20,24000,19,15945.62
+Best gyms first,20,24000,17,11194.79
+Top performers only,7,8400,9,5678.7

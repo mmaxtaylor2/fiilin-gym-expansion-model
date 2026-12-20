@@ -1,0 +1,41 @@
+table gym_economics
+	lineageTag: b163dd7c-d9b0-465d-8354-9c7a7a860853
+
+	column gym
+		dataType: string
+		lineageTag: 7e7a0849-d77f-46f3-9fd0-e7b761be6fb1
+		summarizeBy: none
+		sourceColumn: gym
+
+	column avg_monthly_revenue_eur
+		dataType: double
+		formatString: €#,0
+		lineageTag: 1119ccb5-8747-4334-b824-2608740ab83e
+		summarizeBy: none
+		sourceColumn: avg_monthly_revenue_eur
+
+	column monthly_contribution_eur
+		dataType: double
+		formatString: €#,0
+		lineageTag: 4860c098-df8c-44c4-909a-415c127a9c3d
+		summarizeBy: none
+		sourceColumn: monthly_contribution_eur
+
+	column payback_months
+		dataType: double
+		formatString: 0.0
+		lineageTag: 556b98a9-9c44-493e-aa70-736f8e4a1a24
+		summarizeBy: none
+		sourceColumn: payback_months
+
+	partition gym_economics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "gym_economics.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.TransformColumns(Promoted, {{"avg_monthly_revenue_eur", each if _ = "" then null else _}, {"monthly_contribution_eur", each if _ = "" then null else _}, {"payback_months", each if _ = "" then null else _}}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"gym", type text}, {"avg_monthly_revenue_eur", type number}, {"monthly_contribution_eur", type number}, {"payback_months", type number}}, "en-US")
+				in
+				    Typed
+
